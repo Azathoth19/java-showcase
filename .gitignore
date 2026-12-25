@@ -1,0 +1,29 @@
+# ==== Java / Maven ====
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+
+# ==== IDE ====
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# ==== 构建产物 / 系统 ====
+build/
+out/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# ==== 本地生成物（不进代码仓库，保留在本机即可）====
+# build-resume.ps1 含本机绝对路径，只在本机用
+/build-resume.ps1
+# 简历模板含个人信息，不要提交到公开仓库
+/简历模板.docx
