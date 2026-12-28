@@ -41,4 +41,4 @@ jobs:
       #   with:
       #     context: ./seckill-demo
       #     push: true
-      #     tags: 你的用户名/seckill-demo:latest
+      #     tags: Azathoth19/seckill-demo:latest
