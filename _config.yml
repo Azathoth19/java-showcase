@@ -1,0 +1,32 @@
+# =====================================================================
+# 博客站点配置（GitHub Pages + Jekyll）
+# 推送到 GitHub 后，在仓库 Settings → Pages 里把 Source 选为 main 分支，
+# 即可通过 https://你的用户名.github.io/java-showcase/ 访问博客。
+# =====================================================================
+title: 我的技术博客
+description: Java 后端 · 高并发 · Redis · MySQL · Spring Boot 学习与实战笔记
+author: 你的名字
+email: your@email.com
+
+# 项目站点：仓库名是 java-showcase，所以 baseurl 是 /java-showcase
+# 如果以后用「用户名.github.io」这个仓库名，把这里改成 baseurl: "" 即可
+baseurl: "/java-showcase"
+url: ""
+
+# 主题（GitHub Pages 内置支持的官方主题，无需额外配置）
+theme: minima
+
+# 只保留博客相关内容，其余（代码项目/文档/本地生成物）不进博客站点
+exclude:
+  - README.md
+  - 简历映射与话术.md
+  - 简历模板.docx
+  - 企业Java常用代码速查手册.docx
+  - build-resume.ps1
+  - build-cheatsheet.ps1
+  - seckill-demo
+  - rbac-admin-demo
+  - design-patterns-demo
+  - docs
+  - .github
+  - .gitignore

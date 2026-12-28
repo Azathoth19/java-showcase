@@ -31,11 +31,14 @@ java-showcase/
 │
 ├── docs/
 │   ├── 项目解读.html               ← ★ 可视化文档：双击浏览器打开（架构图+代码讲解）
-│   ├── 项目解读.md                 ← 纯文本版
-│   └── blog/                       ← ★ 3 篇技术博客草稿（可直接发掘金/语雀/CSDN）
-│       ├── 01-乐观锁与悲观锁-防超卖.md
-│       ├── 02-缓存穿透击穿雪崩.md
-│       └── 03-消息队列削峰-异步下单.md
+│   └── 项目解读.md                 ← 纯文本版
+│
+├── _config.yml                    ← ★ 博客站点配置（GitHub Pages + Jekyll）
+├── index.md                       ← ★ 博客首页（自动列出文章）
+├── _posts/                        ← ★ 3 篇博客文章（Jekyll 格式，自动生成博客网站）
+│   ├── 2024-01-01-乐观锁与悲观锁.md
+│   ├── 2024-01-02-缓存穿透击穿雪崩.md
+│   └── 2024-01-03-消息队列削峰.md
 │
 ├── .github/workflows/ci.yml       ← GitHub Actions 持续集成
 ├── 简历映射与话术.md               ← ★★ 哪些能写进简历 + 怎么写 + 怎么量化产出
@@ -51,7 +54,7 @@ java-showcase/
 2. 读 **`seckill-demo/`**：`README → sql/schema.sql → service/impl → dao → cache → mq`
 3. 读 **`rbac-admin-demo/`**：`README → sql/schema.sql → mapper/MenuMapper → auth/AuthInterceptor`
 4. 跑 **`design-patterns-demo/`** 的 5 个模式示例
-5. 读 **`docs/blog/`** 3 篇博客，作为「技术文档沉淀」的产出
+5. 读 **`_posts/`** 3 篇博客，作为「技术文档沉淀」的产出
 6. 看 **`简历映射与话术.md`**，把「看懂 + 做过的」翻译成简历语言
 
 ---
@@ -88,3 +91,11 @@ git push -u origin main
 ```
 
 > 注意：`简历模板.docx` 和 `build-resume.ps1` 已被 `.gitignore` 排除（含个人信息/本机绝对路径），不会上传。
+
+推送后，开启博客网站（GitHub Pages）：
+
+1. 打开 GitHub 仓库 → **Settings → Pages**；
+2. **Source** 选 `main` 分支、目录选 `/ (root)`，保存；
+3. 等 1-2 分钟，访问 `https://你的用户名.github.io/java-showcase/` 就是你的博客了。
+
+以后写新文章：在 `_posts/` 下新建 `日期-英文标题.md`，开头照抄现有文章的 `---` 头（改 title/date/tags）即可。
