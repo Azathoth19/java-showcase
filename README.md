@@ -41,9 +41,11 @@ java-showcase/
 │   └── 2024-01-03-消息队列削峰.md
 │
 ├── .github/workflows/ci.yml       ← GitHub Actions 持续集成
-├── 简历映射与话术.md               ← ★★ 哪些能写进简历 + 怎么写 + 怎么量化产出
-├── 简历模板.docx                   ← ★ 简历 Word 模板（含照片位，本机用，不提交 git）
-└── build-resume.ps1                ← 简历 docx 的生成脚本（本机用）
+│
+└── （以下 3 个文件仅存本机，已排除、不会上传到 GitHub）
+    ├── 简历映射与话术.md           ← 哪些能写进简历 + 怎么写（求职材料）
+    ├── 简历模板.docx               ← 简历 Word 模板（含照片位）
+    └── build-resume.ps1            ← 简历 docx 的生成脚本
 ```
 
 ---
@@ -71,7 +73,7 @@ java-showcase/
 
 ## 四、怎么打开（重要）
 
-- **简历 Word**：`C:\Users\xeer\Desktop\简历模板.docx`（或本目录同名文件），双击用 Word 打开，右侧有照片框，点击后可直接插入你的照片
+- **简历 Word**：桌面的 `简历模板.docx`（或本目录同名文件），双击用 Word 打开，右侧有照片框，点击后可直接插入你的照片（此文件不随仓库上传）
 - **HTML 可视化文档**：双击 `docs/项目解读.html`，浏览器打开，无需联网
 - **Markdown**：VS Code / Typora / 记事本
 - **Java 代码**：用 IDEA 打开对应项目文件夹，代码注释写满「为什么这么设计」
