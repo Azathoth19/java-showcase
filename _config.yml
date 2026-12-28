@@ -5,8 +5,8 @@
 # =====================================================================
 title: 我的技术博客
 description: Java 后端 · 高并发 · Redis · MySQL · Spring Boot 学习与实战笔记
-author: 你的名字
-email: your@email.com
+author: Azathoth19
+email: aza.c.1819@gmail.com
 
 # 项目站点：仓库名是 java-showcase，所以 baseurl 是 /java-showcase
 # 如果以后用「用户名.github.io」这个仓库名，把这里改成 baseurl: "" 即可

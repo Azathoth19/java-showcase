@@ -85,10 +85,10 @@ java-showcase/
 本目录已 `git init` 并完成首次提交。推送到 GitHub 只需：
 
 ```bash
-git config user.name "你的名字"
-git config user.email "你的邮箱"
+git config user.name "Azathoth19"
+git config user.email "aza.c.1819@gmail.com"
 git branch -M main
-git remote add origin https://github.com/你的用户名/java-showcase.git
+git remote add origin https://github.com/Azathoth19/java-showcase.git
 git push -u origin main
 ```
 
@@ -98,6 +98,6 @@ git push -u origin main
 
 1. 打开 GitHub 仓库 → **Settings → Pages**；
 2. **Source** 选 `main` 分支、目录选 `/ (root)`，保存；
-3. 等 1-2 分钟，访问 `https://你的用户名.github.io/java-showcase/` 就是你的博客了。
+3. 等 1-2 分钟，访问 `https://Azathoth19.github.io/java-showcase/` 就是你的博客了。
 
 以后写新文章：在 `_posts/` 下新建 `日期-英文标题.md`，开头照抄现有文章的 `---` 头（改 title/date/tags）即可。
