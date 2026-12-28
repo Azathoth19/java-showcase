@@ -1,0 +1,9 @@
+# 忽略这些文件，缩小 Docker 构建上下文（打包时不传进去）
+target/
+.idea/
+*.iml
+.vscode/
+.git/
+*.md
+build/
+out/

@@ -11,54 +11,80 @@
 java-showcase/
 ├── README.md                      ← 你现在看的这份：总入口
 │
-├── seckill-demo/                  ← ★ 旗舰项目：高并发秒杀系统（核心代码 + 讲解）
-│   ├── README.md                  ← 项目自述：背景 / 架构 / 怎么跑 / 简历对应点
-│   ├── pom.xml                    ← Maven 依赖（Spring Boot + MySQL + Redis + MQ）
+├── seckill-demo/                  ← ★ 项目一：高并发秒杀系统（核心代码 + Docker + CI/CD）
+│   ├── README.md                  ← 背景 / 架构 / 怎么跑 / 简历对应点
+│   ├── pom.xml                    ← Maven 依赖（Spring Boot + MySQL + Redis + RabbitMQ）
+│   ├── Dockerfile                 ← 多阶段构建镜像
+│   ├── docker-compose.yml         ← 一键启动 MySQL+Redis+RabbitMQ+App
 │   ├── sql/schema.sql             ← 数据库设计（含索引、乐观锁字段）
-│   └── src/main/java/com/example/seckill/
-│       ├── SeckillApplication.java          # 启动类
-│       ├── controller/SeckillController.java# RESTful API 入口
-│       ├── service/                         # 核心业务（下单主流程）
-│       ├── service/strategy/                # 策略模式（库存扣减的两种方案）
-│       ├── dao/                             # MyBatis 数据访问（乐观锁 SQL）
-│       ├── cache/RedisService.java          # Redis：预扣库存 / 防击穿
-│       ├── lock/RedisDistributedLock.java   # 分布式锁（防超卖兜底）
-│       ├── limiter/TokenBucketRateLimiter.java # 令牌桶限流
-│       └── mq/                              # 消息队列削峰（内存版，可换 RabbitMQ）
+│   ├── src/main/resources/application.yml  ← 环境变量驱动的配置
+│   └── src/main/java/com/example/seckill/  # 控制器/业务/DAO/缓存/锁/限流/MQ
 │
-├── design-patterns-demo/          ← ★ 设计模式精读（直接对应岗位2“设计模式/面向对象”）
-│   └── src/main/java/com/example/patterns/  # 5 个模式，每个一个独立可运行示例
+├── rbac-admin-demo/               ← ★ 项目二：RBAC 权限后台（RuoYi/mall 风格精简版）
+│   ├── README.md                  ← RBAC 模型 / JWT 鉴权 / 怎么验证
+│   ├── pom.xml
+│   ├── sql/schema.sql             ← RBAC 5 张表 + 种子数据
+│   └── src/main/java/com/example/rbac/     # 登录/拦截器/JWT/分页/异常处理
+│
+├── design-patterns-demo/          ← ★ 项目三：设计模式精读（对应岗位2“设计模式/面向对象”）
+│   └── src/main/java/com/example/patterns/  # 单例/工厂/策略/观察者/模板方法
 │
 ├── docs/
-│   ├── 项目解读.html               ← ★ 可视化文档：双击用浏览器打开（含架构图+代码讲解）
-│   └── 项目解读.md                ← 纯文本版（VS Code / Typora 打开）
+│   ├── 项目解读.html               ← ★ 可视化文档：双击浏览器打开（架构图+代码讲解）
+│   ├── 项目解读.md                 ← 纯文本版
+│   └── blog/                       ← ★ 3 篇技术博客草稿（可直接发掘金/语雀/CSDN）
+│       ├── 01-乐观锁与悲观锁-防超卖.md
+│       ├── 02-缓存穿透击穿雪崩.md
+│       └── 03-消息队列削峰-异步下单.md
 │
-└── 简历映射与话术.md              ← ★★ 哪些能写进简历 + 怎么写 + 怎么量化产出
+├── .github/workflows/ci.yml       ← GitHub Actions 持续集成
+├── 简历映射与话术.md               ← ★★ 哪些能写进简历 + 怎么写 + 怎么量化产出
+├── 简历模板.docx                   ← ★ 简历 Word 模板（含照片位，本机用，不提交 git）
+└── build-resume.ps1                ← 简历 docx 的生成脚本（本机用）
 ```
 
 ---
 
 ## 二、推荐阅读 / 学习顺序
 
-1. 先双击打开 **`docs/项目解读.html`**，看「问题 → 方案 → 架构图」，建立整体认知（10 分钟）
-2. 打开 **`seckill-demo/`**，按 `README → sql/schema.sql → service → dao → cache → mq` 的顺序读代码
-3. 打开 **`design-patterns-demo/`**，跑 5 个模式示例（每个都能 `java` 直接运行或塞进 IDE）
-4. 最后看 **`简历映射与话术.md`**，把「你看懂了什么、做了什么」翻译成简历语言
+1. 双击打开 **`docs/项目解读.html`**，看「问题 → 方案 → 架构图」，建立整体认知
+2. 读 **`seckill-demo/`**：`README → sql/schema.sql → service/impl → dao → cache → mq`
+3. 读 **`rbac-admin-demo/`**：`README → sql/schema.sql → mapper/MenuMapper → auth/AuthInterceptor`
+4. 跑 **`design-patterns-demo/`** 的 5 个模式示例
+5. 读 **`docs/blog/`** 3 篇博客，作为「技术文档沉淀」的产出
+6. 看 **`简历映射与话术.md`**，把「看懂 + 做过的」翻译成简历语言
 
 ---
 
-## 三、我帮你挑的 3 个「最佳」项目方向
+## 三、三个项目（全部已生成代码）
 
-| 项目 | 对应岗位要求 | 我的处理 |
+| 项目 | 对应岗位要求 | 形态 |
 |---|---|---|
-| ① 高并发秒杀系统 | Redis / MySQL / MQ / RESTful / 高并发（岗位1+2 核心） | ✅ 已生成完整代码 + 讲解 |
-| ② 设计模式精读 | 岗位2「熟悉常用设计模式、面向对象」 | ✅ 已生成完整代码 + 讲解 |
-| ③ RBAC 权限后台（RuoYi/mall 风格精简版） | 岗位2「熟悉常用开源框架、熟悉主流框架」 | 📋 已给学习路线（见 seckill-demo/README 末尾），可后续再让我生成 |
+| ① 高并发秒杀系统 | Redis / MySQL / MQ / RESTful / 高并发 / Docker / CI-CD | ✅ 代码 + Docker + CI/CD |
+| ② RBAC 权限后台 | 岗位2「熟悉主流框架、熟悉开源框架」 | ✅ 代码（RuoYi/mall 风格精简版） |
+| ③ 设计模式精读 | 岗位2「设计模式、面向对象」 | ✅ 代码（5 个可运行示例） |
 
 ---
 
 ## 四、怎么打开（重要）
 
-- **HTML 可视化文档**：双击 `docs/项目解读.html`，默认浏览器打开即可，无需联网
-- **Markdown**：用 VS Code / Typora / 记事本 打开
-- **Java 代码**：用 IDEA 打开 `seckill-demo` 文件夹（或直接看文件），代码里注释已经写满「为什么这么设计」
+- **简历 Word**：`C:\Users\xeer\Desktop\简历模板.docx`（或本目录同名文件），双击用 Word 打开，右侧有照片框，点击后可直接插入你的照片
+- **HTML 可视化文档**：双击 `docs/项目解读.html`，浏览器打开，无需联网
+- **Markdown**：VS Code / Typora / 记事本
+- **Java 代码**：用 IDEA 打开对应项目文件夹，代码注释写满「为什么这么设计」
+
+---
+
+## 五、怎么上传 GitHub
+
+本目录已 `git init` 并完成首次提交。推送到 GitHub 只需：
+
+```bash
+git config user.name "你的名字"
+git config user.email "你的邮箱"
+git branch -M main
+git remote add origin https://github.com/你的用户名/java-showcase.git
+git push -u origin main
+```
+
+> 注意：`简历模板.docx` 和 `build-resume.ps1` 已被 `.gitignore` 排除（含个人信息/本机绝对路径），不会上传。

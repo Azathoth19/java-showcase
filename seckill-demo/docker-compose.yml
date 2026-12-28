@@ -1,0 +1,65 @@
+# =====================================================================
+# 一键启动：MySQL + Redis + RabbitMQ + 秒杀应用，共 4 个服务
+# 用法：在 seckill-demo 目录下执行  docker-compose up -d
+# 停止：docker-compose down
+# =====================================================================
+version: "3.8"
+
+services:
+  # ---------- MySQL ----------
+  mysql:
+    image: mysql:8.0
+    container_name: seckill-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: seckill
+    ports:
+      - "3306:3306"
+    volumes:
+      # 首次启动自动执行建表脚本
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ---------- Redis ----------
+  redis:
+    image: redis:7-alpine
+    container_name: seckill-redis
+    ports:
+      - "6379:6379"
+
+  # ---------- RabbitMQ（带管理后台） ----------
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: seckill-rabbitmq
+    ports:
+      - "5672:5672"     # 消息端口
+      - "15672:15672"   # 管理后台 http://localhost:15672 (guest/guest)
+
+  # ---------- 秒杀应用 ----------
+  app:
+    build: .
+    container_name: seckill-app
+    depends_on:
+      mysql:
+        condition: service_healthy   # 等 MySQL 就绪再启动
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+    environment:
+      # 关键点：连的是容器名，不是 localhost
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/seckill?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_REDIS_HOST: redis
+      SPRING_RABBITMQ_HOST: rabbitmq
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql-data:
