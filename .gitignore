@@ -27,3 +27,6 @@ Thumbs.db
 /build-resume.ps1
 # 简历模板含个人信息，不要提交到公开仓库
 /简历模板.docx
+# 代码速查手册 docx 与生成脚本，同为本机生成物
+/build-cheatsheet.ps1
+/企业Java常用代码速查手册.docx
